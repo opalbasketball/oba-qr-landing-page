@@ -507,6 +507,12 @@
                 </select>
                 <p class="err" id="err-program">Please choose what you're interested in.</p>
               </div>
+              <div class="field wide">
+                <label for="sourceLocation">Where did you see OBA? <span class="req" aria-hidden="true">*</span></label>
+                <input id="sourceLocation" name="sourceLocation" type="text" autocomplete="off" required />
+                <p class="hint">If it was a sticker, please name the location.</p>
+                <p class="err" id="err-sourceLocation">Please tell us where you saw OBA.</p>
+              </div>
             </div>
             <div class="form-foot">
               <button class="btn" type="submit" id="submitBtn">Get started</button>
@@ -599,7 +605,8 @@
           { id: 'email', label: 'Email', test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); } },
           { id: 'athleteName', label: 'Athlete', test: function (v) { return v.trim().length > 1; } },
           { id: 'athleteAge', label: 'Athlete age', test: function (v) { var n = Number(v); return v !== '' && Number.isInteger(n) && n >= 5 && n <= 18; } },
-          { id: 'program', label: 'Program interest', test: function (v) { return v !== ''; } }
+          { id: 'program', label: 'Program interest', test: function (v) { return v !== ''; } },
+          { id: 'sourceLocation', label: 'Where did you see OBA?', test: function (v) { return v.trim().length > 0; } }
         ];
         var lastValues = {};
 
