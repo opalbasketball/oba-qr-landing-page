@@ -388,28 +388,9 @@
       <p class="tagline">We Build Athletes</p>
 
       <div class="video-frame">
-        <video id="heroVideo" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" fetchpriority="high" aria-label="OBA training montage — athletes working through basketball and performance training">
+        <video id="heroVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-label="OBA training montage — athletes working through basketball and performance training">
           <source src="hero-2026-12-15-v3.mp4" type="video/mp4" />
         </video>
-        <script>
-          /* Same simple muted-autoplay setup as the proven montage-v11 page,
-             run as soon as the video exists instead of at end of page. */
-          (function () {
-            var video = document.getElementById('heroVideo');
-            video.muted = true;
-            video.defaultMuted = true;
-            video.setAttribute('muted', '');
-            video.setAttribute('playsinline', '');
-            video.setAttribute('webkit-playsinline', '');
-            function tryPlay() {
-              var p = video.play();
-              if (p && p.catch) { p.catch(function () {}); }
-            }
-            tryPlay();
-            video.addEventListener('loadedmetadata', tryPlay);
-            video.addEventListener('canplay', tryPlay);
-          })();
-        </script>
       </div>
     </header>
 
