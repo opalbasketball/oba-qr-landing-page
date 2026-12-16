@@ -6,12 +6,12 @@
     <meta name="color-scheme" content="light" />
     <meta name="description" content="Opal Basketball Academy — WE BUILD ATHLETES. Basketball training for ages 8–18. Get started with a quick inquiry." />
     <link rel="icon" href="data:," />
-    <link rel="preload" as="video" href="hero-2026-12-15.mp4" type="video/mp4" />
-    <link rel="preload" as="image" href="hero-poster-2026-12-15.jpg" />
+    <link rel="preload" as="image" href="hero-poster-2026-12-15-v2.jpg" fetchpriority="high" />
     <title>Opal Basketball Academy — Get Started</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" /></noscript>
     <style>
       :root {
         --paper: #ffffff;
@@ -53,7 +53,7 @@
         inset: 0;
         z-index: 0;
         pointer-events: none;
-        background: url("court-bg-2026-12-15.jpg") center / cover no-repeat;
+        background: url("court-bg-2026-12-15-v2.jpg") center / cover no-repeat;
       }
       .court-bg::after {
         content: "";
@@ -100,6 +100,22 @@
       }
       #heroVideo::-webkit-media-controls-start-playback-button,
       #heroVideo::-webkit-media-controls { display: none !important; -webkit-appearance: none; }
+      /* Poster overlay: WKWebView ignores the CSS above and paints a native
+         play button until playback starts, so the poster itself covers the
+         video, same crop and radius, and only fades on the 'playing' event.
+         If the OS blocks autoplay it simply stays: a clean still, no button. */
+      #heroPoster {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        /* tiny inline copy so the frame is covered before the poster file lands */
+        background: url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD//gAQTGF2YzYyLjI4LjEwMgD/2wBDAAgQEBMQExYWFhYWFhoYGhsbGxoaGhobGxsdHR0iIiIdHR0bGx0dICAiIiUmJSMjIiMmJigoKDAwLi44ODpFRVP/xAB9AAACAwEBAQAAAAAAAAAAAAAFBgQDBwIAAQEBAQEBAQAAAAAAAAAAAAAAAgMBBAAQAAEDAgIGCAYDAQEAAAAAAAECEQMAIQQxUUESIlJxE2EFgdGRMrHBFOEVQqGygqKSIxEAAgMBAQEBAAAAAAAAAAAAAQACETESAyFh/8AAEQgAQAAkAwEiAAIRAAMRAP/aAAwDAQACEQMRAD8ABJxa07rXFiRn+jflU35oLABLA68zS8uNlBwATo+La9NVegkHIVJksfTMQ6g2q9GICo+p3Oq5A0DRRDsfAQmP5mcOxPR6xoKiNffU9aTAFAyIVt4pBTs2sTkQddSHpGUjEaNdDFc8SR5+FfHPGj/XhSwqWVyRdy+j3rjpZtB8xVEomRJUoMUHMulSTkAS+o/GvGLdSxQ7izh3NqJw4CaVQWmIJCT6QgkF9bqJdus06x9nYolJ2wE6wQkfxB96VxByRffU/hugw2FEYkRIY0l9kguo31ddhWapQpWMjK3G9uhR4c2D1qRRDOkoUpglT7lsrNYVamKBAASl2Luq/POow8h5ykR96NknX1KCjDFrBw9ixPwq75U8J8j4U6qx8CC22P6hx+q4+4wcZ/5PhVuh+KSypk/iPOg88svRq2bk2ADDMtn1Z3oPisaYEOiFSzp/EcyHNZ+rHzyKPSbyFBlRh0hnB3SkuFAhwp3rDIB3F0m7Shwv/mgdIpNmyA5k5nlSxJjZsQd5TDhTZP176BhKHOy5TpUGV33PvU5CBprkkTiSbZgVyr7tcqrbrrzddRpK9gP46+6qZMDDL6kX4k2P1qanQMhUtLu1d9PQosnZcibxnbGjI0AKVRkpUCD1i9bGLm3fVi4o5E7K0pVzHsc6HDMxcgBrp6fV9kwk2UoDRnVf2mLjV5fWjwUU/wD/2Q==") center / cover no-repeat;
+        transition: opacity 0.25s ease;
+      }
+      #heroPoster.gone { opacity: 0; pointer-events: none; }
       .cta-row { padding: 26px 0 6px; text-align: center; }
       .btn {
         display: inline-flex;
@@ -391,7 +407,8 @@
       <p class="tagline">We Build Athletes</p>
 
       <div class="video-frame">
-        <video id="heroVideo" src="hero-2026-12-15.mp4" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="hero-poster-2026-12-15.jpg" aria-label="OBA training montage — athletes working through basketball and performance training"></video>
+        <video id="heroVideo" src="hero-2026-12-15-v2.mp4" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="hero-poster-2026-12-15-v2.jpg" aria-label="OBA training montage — athletes working through basketball and performance training"></video>
+        <img id="heroPoster" src="hero-poster-2026-12-15-v2.jpg" alt="" aria-hidden="true" fetchpriority="high" />
         <script>
           /* Hero autoplay, started the moment the video exists, not at end of page.
              iOS Low Power Mode / data saver can still block autoplay at OS level;
@@ -399,6 +416,7 @@
              or scroll starts it. */
           (function () {
             var v = document.getElementById('heroVideo');
+            var poster = document.getElementById('heroPoster');
             v.muted = true; v.defaultMuted = true; v.volume = 0;
             v.setAttribute('muted',''); v.setAttribute('playsinline','');
             v.setAttribute('webkit-playsinline','');
@@ -410,6 +428,8 @@
               var p; try { p = v.play(); } catch(e) { return; }
               if (p && p.catch) p.catch(function(){});
             }
+            v.addEventListener('playing', function(){ poster.classList.add('gone'); });
+            poster.addEventListener('click', tryPlay);
             tryPlay();
             ['loadedmetadata','loadeddata','canplay','canplaythrough'].forEach(function(e){ v.addEventListener(e, tryPlay); });
             window.addEventListener('pageshow', tryPlay);
